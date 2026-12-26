@@ -18,8 +18,8 @@ export type ActionsOutput<
 
 export type MiddleWare = (
   state: GlobalState,
-  payload: any,
   callbackName: string,
+  payload: any,
 ) => GlobalState;
 
 export type StateMachineOptions = Partial<{

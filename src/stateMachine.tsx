@@ -20,12 +20,18 @@ export function createStore(
     };
   }
 
-  if (process.env.NODE_ENV !== 'production') {
-    if (typeof window !== 'undefined') {
+  if (typeof window !== 'undefined') {
+    if (process.env.NODE_ENV !== 'production') {
       window.__LSM_NAME__ = storeFactory.options.name;
       window.__LSM_RESET__ = () =>
         storeFactory.options.storageType &&
         storeFactory.options.storageType.removeItem(storeFactory.options.name!);
+    }
+
+    if (storeFactory.options.persist === PERSIST_OPTION.UNLOAD) {
+      window.addEventListener('beforeunload', storeFactory.saveStore);
+    } else {
+      window.removeEventListener('beforeunload', storeFactory.saveStore);
     }
   }
 
